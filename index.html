@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101225">
+  <meta name="description" content="CareerMacha AI helps students discover career directions and build a practical learning roadmap.">
+  <title>CareerMacha AI — Find your next move</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="CareerMacha home"><span class="brand-mark">✳</span><span>Career<span class="brand-accent">Macha</span><small>AI CAREER COMPANION</small></span></a>
+    <nav class="desktop-nav">
+      <button class="nav-link active" data-view="home" data-i18n="navHome">Home</button>
+      <button class="nav-link" data-view="discover" data-i18n="navDiscover">Discover</button>
+      <button class="nav-link" data-view="roadmap" data-i18n="navRoadmap">My roadmap</button>
+      <button class="nav-link" data-view="macha" data-i18n="navMacha">Ask Macha</button>
+    </nav>
+    <div class="top-actions">
+      <button id="languageToggle" class="language-btn" aria-label="Change language">தமிழ்</button>
+      <button id="profileButton" class="avatar-btn" title="Your profile">👤</button>
+      <button id="mobileMenu" class="mobile-menu" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section id="view-home" class="view active">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">YOUR FUTURE, WITHOUT THE CONFUSION</span></div>
+          <h1 data-i18n="heroTitle">Not sure what’s next?<br><span>Let’s figure it out.</span></h1>
+          <p class="hero-description" data-i18n="heroDescription">A friendly career companion that helps you understand yourself, explore real options and take your next step with confidence.</p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary" data-action="start" data-i18n="startAssessment">Start my discovery <span>↗</span></button>
+            <button class="btn btn-quiet" data-view="macha" data-i18n="talkMacha">Talk to Macha <span>✦</span></button>
+          </div>
+          <div class="trust-line"><div class="mini-avatars"><span>🎓</span><span>💡</span><span>🚀</span></div><span data-i18n="madeFor">Made for students figuring things out.</span></div>
+        </div>
+        <div class="hero-art">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="floating-chip chip-top">✦ <span data-i18n="chipClarity">Clarity starts here</span></div>
+          <div class="mascot-card"><div class="mascot-face">🤖</div><div class="mascot-spark">✦</div><div class="mascot-label">Hey, macha!<small data-i18n="mascotSub">Your career buddy</small></div></div>
+          <div class="floating-chip chip-bottom">🎯 <span data-i18n="chipPath">Your path, your pace</span></div>
+        </div>
+      </div>
+
+      <section class="section-block">
+        <div class="section-heading"><div><div class="eyebrow">THE CAREERMACHА WAY</div><h2 data-i18n="howTitle">Less pressure. More direction.</h2></div><p data-i18n="howSub">Small steps can make the big picture clearer.</p></div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="feature-icon purple">🧭</div><h3 data-i18n="feature1Title">Know yourself</h3><p data-i18n="feature1Text">Explore what energises you, how you think and what matters to you.</p><span class="feature-number">01</span></article>
+          <article class="feature-card"><div class="feature-icon orange">🧩</div><h3 data-i18n="feature2Title">Explore options</h3><p data-i18n="feature2Text">Discover career directions that connect with your interests and strengths.</p><span class="feature-number">02</span></article>
+          <article class="feature-card"><div class="feature-icon green">🚀</div><h3 data-i18n="feature3Title">Make a move</h3><p data-i18n="feature3Text">Turn a career idea into a realistic plan you can start this week.</p><span class="feature-number">03</span></article>
+        </div>
+      </section>
+
+      <section class="quick-start">
+        <div><div class="eyebrow">YOUR FIRST MISSION</div><h2 data-i18n="missionTitle">Give yourself 5 minutes.</h2><p data-i18n="missionText">Answer a few thoughtful questions. No right or wrong answers — just your honest choices.</p></div>
+        <div class="mission-side"><div class="mission-time">⏱ 5–7 min</div><button class="btn btn-light" data-action="start" data-i18n="beginNow">Begin now →</button></div>
+      </section>
+      <footer class="footer"><span>© 2026 CareerMacha AI</span><span data-i18n="footerNote">A guide, not a final verdict. Your future stays yours.</span></footer>
+    </section>
+
+    <section id="view-discover" class="view">
+      <div class="page-heading"><div class="eyebrow">MISSION 01 · SELF DISCOVERY</div><h1 data-i18n="discoverTitle">Let’s get to know you.</h1><p data-i18n="discoverSub">Choose what feels most like you. There are no bad answers.</p></div>
+      <div class="assessment-layout">
+        <aside class="assessment-aside"><div class="progress-card"><div class="progress-top"><span data-i18n="yourProgress">YOUR PROGRESS</span><strong id="progressLabel">0 / 8</strong></div><div class="progress-track"><div id="progressBar" class="progress-fill"></div></div><p data-i18n="progressHint">Take your time. You can change answers before submitting.</p></div><div class="aside-tip"><span>💡</span><strong data-i18n="honestTip">Quick tip</strong><p data-i18n="honestTipText">Answer for who you are today, not who you think you should be.</p></div></aside>
+        <div class="question-panel">
+          <div id="questionContent"></div>
+          <div class="question-controls"><button id="prevQuestion" class="btn btn-quiet" disabled>← <span data-i18n="back">Back</span></button><button id="nextQuestion" class="btn btn-primary" disabled><span data-i18n="next">Next</span> →</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-results" class="view">
+      <div class="page-heading"><div class="eyebrow">YOUR DISCOVERY SNAPSHOT</div><h1 data-i18n="resultsTitle">A direction is taking shape.</h1><p data-i18n="resultsSub">Use this as a starting point for exploration — not a fixed label.</p></div>
+      <div id="resultsContent"></div>
+    </section>
+
+    <section id="view-roadmap" class="view">
+      <div class="page-heading"><div class="eyebrow">YOUR NEXT CHAPTER</div><h1 data-i18n="roadmapTitle">Progress, one step at a time.</h1><p data-i18n="roadmapSub">A starter plan you can adapt to your schedule and goals.</p></div>
+      <div id="roadmapContent" class="roadmap-empty"><div class="empty-icon">🗺️</div><h2 data-i18n="roadmapEmpty">Your roadmap is waiting.</h2><p data-i18n="roadmapEmptyText">Complete your discovery to get a suggested learning path.</p><button class="btn btn-primary" data-action="start" data-i18n="startNow">Start discovery →</button></div>
+    </section>
+
+    <section id="view-macha" class="view">
+      <div class="page-heading"><div class="eyebrow">YOUR FRIENDLY CAREER COMPANION</div><h1 data-i18n="machaTitle">Talk it out with Macha.</h1><p data-i18n="machaSub">Ask questions, untangle confusion or talk through your next step.</p></div>
+      <div class="chat-layout">
+        <div class="chat-card">
+          <div class="chat-header"><div class="chat-avatar">🤖</div><div><strong>Macha</strong><small><span class="online-dot"></span> <span data-i18n="hereToHelp">Here to help you think it through</span></small></div><span class="chat-spark">✦</span></div>
+          <div id="chatMessages" class="chat-messages"><div class="message bot"><div class="message-avatar">✳</div><div class="message-bubble" data-i18n="welcomeMacha">Hey macha! 👋 What’s on your mind? You can ask me about careers, skills, college projects, internships or feeling stuck.</div></div></div>
+          <div class="suggestion-row"><button class="suggestion" data-prompt="I am confused about choosing a career.">Career confusion</button><button class="suggestion" data-prompt="What skills should I learn as a student?">Skills to learn</button><button class="suggestion" data-prompt="How can I prepare for placements?">Placement prep</button></div>
+          <form id="chatForm" class="chat-input-row"><input id="chatInput" type="text" autocomplete="off" placeholder="Type what’s on your mind..." aria-label="Message Macha"><button type="button" id="voiceButton" class="voice-btn" title="Speak">🎙️</button><button class="send-btn" type="submit" aria-label="Send message">➤</button></form>
+          <p class="chat-disclaimer" data-i18n="chatDisclaimer">Macha offers general guidance, not guaranteed outcomes or professional counselling.</p>
+        </div>
+        <aside class="chat-side"><div class="aside-tip"><span>🌱</span><strong data-i18n="noJudgement">No judgement zone</strong><p data-i18n="noJudgementText">You don't need to have everything figured out. Start with one question.</p></div><div class="prompt-card"><strong data-i18n="tryAsking">Try asking</strong><button data-prompt="I like solving practical problems. What careers could I explore?">“I like solving practical problems…”</button><button data-prompt="I don't know what I am good at. Help me explore.">“I don't know what I'm good at…”</button><button data-prompt="Can you help me make a 30-day learning plan?">“Help me plan my next 30 days…”</button></div></aside>
+      </div>
+    </section>
+
+    <section id="view-profile" class="view">
+      <div class="page-heading"><div class="eyebrow">YOUR SPACE</div><h1 data-i18n="profileTitle">A little about you.</h1><p data-i18n="profileSub">This helps make your guidance more relevant.</p></div>
+      <div class="profile-card">
+        <label><span data-i18n="yourName">Your name</span><input id="studentName" placeholder="What should we call you?"></label>
+        <label><span data-i18n="education">Education level</span><select id="studentEducation"><option value="">Choose your level</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Diploma</option><option>Undergraduate</option><option>Postgraduate</option><option>Other</option></select></label>
+        <label><span data-i18n="studyArea">Course / stream</span><input id="studentCourse" placeholder="e.g. B.E. ECE, B.Com, Class 12"></label>
+        <label><span data-i18n="studyYear">Current year</span><select id="studentYear"><option value="">Choose year</option><option>School</option><option>1st year</option><option>2nd year</option><option>3rd year</option><option>Final year</option><option>Graduate</option></select></label>
+        <button id="saveProfile" class="btn btn-primary" data-i18n="saveProfile">Save my profile</button><p id="profileSaved" class="saved-note" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
