@@ -1,63 +1,49 @@
-# CareerMacha AI
+# CareerMacha AI — V2 Development
 
-A bilingual (English + Tamil) student career exploration website.
+A bilingual (English + Tamil) student career exploration website. This branch is the V2 development version; keep the `main` branch as the stable V1 release.
 
-## V1 features
-- Responsive landing page
-- Student profile stored in the browser
-- 8-question interactive career discovery assessment
-- Rule-based career direction suggestions (works without an API key)
-- Starter 30-day roadmap and task tracking
-- Macha chat with built-in guidance
-- Optional browser speech recognition (browser/device support required)
-- Optional Gemini-powered chat through a Netlify Function
+## V2 features
+- Responsive landing page and student profile
+- 8-question career discovery assessment
+- Exploratory career direction suggestions and starter 30-day roadmap
+- Macha chat with Gemini-powered replies through a Netlify Function
+- Personalisation using profile details, Discover answers, and recent chat context
+- Browser speech-to-text microphone input (browser/device support required)
+- Text-to-speech speaker button on Macha replies (browser/device support required)
+- Tamil + English interface and replies
 
 ## Run locally
-This is a static website with an optional Netlify Function.
-
 1. Install Node.js LTS from https://nodejs.org/
-2. Open a terminal in this project folder.
-3. Run:
-   ```bash
-   npx netlify dev
-   ```
-4. Open the local URL printed in the terminal (usually http://localhost:8888).
+2. Install Netlify CLI if needed: `npm install -g netlify-cli`
+3. In the project folder run: `npx netlify dev`
+4. Open the local URL shown by Netlify CLI (usually `http://localhost:8888`).
 
-You can also open `index.html` directly for the static assessment and built-in chat. The optional server function requires Netlify CLI.
+For Gemini replies locally, set `GEMINI_API_KEY` in your local Netlify environment or use a local `.env` file that is **not committed**. The browser-only fallback guidance remains available if the function cannot be reached.
 
-## Deploy using GitHub + Netlify
-1. Create a GitHub repository named `CareerMacha-AI`.
-2. Upload all files and folders from this project (not the ZIP file itself).
-3. Create a free account at https://app.netlify.com/ using GitHub.
-4. In Netlify choose **Add new project → Import an existing project**.
-5. Select GitHub and choose `CareerMacha-AI`.
-6. Build settings:
-   - Build command: leave blank
-   - Publish directory: `.`
-7. Deploy. Netlify will give you a public `*.netlify.app` URL.
-8. Share that URL with your classmates.
+## Deploy V2 with GitHub + Netlify
+1. Upload/commit the contents of this project into the GitHub branch `v2-development` (not `main`).
+2. In Netlify, enable branch deploys and configure `v2-development` as a branch deploy, or create a separate Netlify test site connected to this branch.
+3. Add an environment variable named `GEMINI_API_KEY` in the Netlify site's environment variables.
+4. Trigger a deploy of `v2-development`.
+5. Open the V2 deploy URL and test profile, Discover, roadmap, chat, microphone and speaker controls.
 
-## Enable Gemini AI (optional)
-The site works without Gemini. To enable AI replies:
-1. Obtain an API key from https://aistudio.google.com/app/apikey and review the current free-tier terms and quotas.
-2. In Netlify open **Site configuration → Environment variables**.
-3. Add `GEMINI_API_KEY` with your key as the value.
-4. Trigger a new deploy.
-5. In `js/config.js`, change `AI_ENABLED: false` to `AI_ENABLED: true`.
-6. Commit and push that change to GitHub.
+The project config enables the Gemini endpoint for V2. If the key is missing or the provider is unavailable, Ask Macha falls back to built-in guidance.
 
-Never put the Gemini key in `index.html`, `js/config.js`, GitHub, or any public frontend file.
+## Gemini API key safety
+- Get an API key from https://aistudio.google.com/app/apikey and review current model availability, pricing and quota limits.
+- Store the key only in Netlify Environment Variables as `GEMINI_API_KEY`.
+- Never paste the key into `index.html`, `js/config.js`, GitHub, screenshots, or public messages.
+- Free-tier limits vary and are not unlimited. Monitor usage before sharing widely.
 
-## Important V1 limitations
-- Profile, assessment and progress are stored in the current browser using localStorage. They are not yet synced between devices and there is no account login in V1.
-- Career suggestions are exploratory rules, not a validated psychometric test or a guarantee of employment.
-- The Gemini free tier has model-specific quotas and can change. A shared public key/function can be abused; monitor quotas and restrict usage before inviting a large public audience.
-- Browser voice recognition support varies. Chrome generally offers better support; microphone permission is required.
-- Do not collect sensitive personal details. This version is an early pilot; test with a small group before wider use.
+## Important limitations
+- Profile, assessment answers and progress are stored in the current browser using `localStorage`; V2 does not yet have student accounts or cross-device sync.
+- Career suggestions are exploratory guidance, not a validated psychometric test or a guarantee of employment.
+- Browser speech recognition and speech synthesis support varies by browser, operating system and installed voices. Chrome on desktop is a good first test; microphone permission is required for speech input.
+- Before sharing with a large group, add appropriate abuse protection/rate limits and review privacy practices. Do not ask students to enter sensitive personal information.
 
 ## Project structure
 ```text
-CareerMacha-AI/
+CareerMacha-AI-2-development/
 ├── index.html
 ├── css/style.css
 ├── js/config.js
