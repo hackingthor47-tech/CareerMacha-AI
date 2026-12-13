@@ -87,7 +87,24 @@ function renderRoadmap(){
 }
 function loadProfile(){ $("#studentName").value=profile.name||"";$("#studentEducation").value=profile.education||"";$("#studentCourse").value=profile.course||"";$("#studentYear").value=profile.year||""}
 function saveProfile(){profile={name:$("#studentName").value.trim(),education:$("#studentEducation").value,course:$("#studentCourse").value.trim(),year:$("#studentYear").value};store.set("profile",profile);$("#profileSaved").textContent=tr("profileSaved");toast("Profile saved")}
-function addMessage(text,isUser){const wrap=document.createElement("div");wrap.className="message "+(isUser?"user":"bot");const av=document.createElement("div");av.className="message-avatar";av.textContent=isUser?"🙂":"✳";const bubble=document.createElement("div");bubble.className="message-bubble";bubble.textContent=text;wrap.append(av,bubble);$("#chatMessages").append(wrap);$("#chatMessages").scrollTop=$("#chatMessages").scrollHeight}
+function speakMessage(text,button){
+ if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){toast("Text-to-speech is not supported in this browser.");return}
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang=/[\u0B80-\u0BFF]/.test(text)?"ta-IN":"en-IN";
+ utterance.rate=0.95;
+ if(button){button.textContent="⏹️";button.setAttribute("aria-label","Stop speaking");}
+ utterance.onend=utterance.onerror=()=>{if(button){button.textContent="🔊";button.setAttribute("aria-label","Listen to Macha's reply");}};
+ window.speechSynthesis.speak(utterance);
+}
+function addMessage(text,isUser){
+ const wrap=document.createElement("div");wrap.className="message "+(isUser?"user":"bot");
+ const av=document.createElement("div");av.className="message-avatar";av.textContent=isUser?"🙂":"✳";
+ const content=document.createElement("div");content.className="message-content";
+ const bubble=document.createElement("div");bubble.className="message-bubble";bubble.textContent=text;content.append(bubble);
+ if(!isUser){const listen=document.createElement("button");listen.type="button";listen.className="speak-btn";listen.textContent="🔊";listen.setAttribute("aria-label","Listen to Macha's reply");listen.title="Listen to this reply";listen.addEventListener("click",()=>{if(window.speechSynthesis?.speaking){window.speechSynthesis.cancel();listen.textContent="🔊";listen.setAttribute("aria-label","Listen to Macha's reply");}else speakMessage(text,listen)});content.append(listen)}
+ wrap.append(av,content);$("#chatMessages").append(wrap);$("#chatMessages").scrollTop=$("#chatMessages").scrollHeight;
+}
 function localReply(message){
  const m=message.toLowerCase(),ranked=store.get("ranked",[]);
  if(/confus|don't know|dont know|என்ன|குழப்ப|தெரியல/.test(m))return "First, take a breath. You do not need to decide your whole future today. Let's make it smaller: what kind of task do you enjoy — building things, solving logic problems, creating, helping people, or organising? Pick one and we can explore it together.";
