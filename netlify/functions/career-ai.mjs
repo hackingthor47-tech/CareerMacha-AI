@@ -1,35 +1,72 @@
-// Server-side Gemini proxy. Keep GEMINI_API_KEY in Netlify environment variables.
-// This function is optional in V1. The app's built-in guidance works without it.
+// CareerMacha V2: secure server-side Gemini proxy. Never expose GEMINI_API_KEY in frontend files.
+const json = (body, status = 200) => new Response(JSON.stringify(body), {
+  status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
+});
+const safeObject = (value) => {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  try { return JSON.parse(JSON.stringify(value)); } catch { return {}; }
+};
+
 export default async (request) => {
-  if (request.method !== "POST") {
-    return new Response(JSON.stringify({ error: "Method not allowed" }), {
-      status: 405, headers: { "Content-Type": "application/json" }
-    });
-  }
+  console.log("[career-ai] invoked", request.method);
+  if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return new Response(JSON.stringify({ error: "AI is not configured. Add GEMINI_API_KEY in Netlify." }), {
-      status: 503, headers: { "Content-Type": "application/json" }
-    });
+    console.error("[career-ai] GEMINI_API_KEY is missing in this deploy context");
+    return json({ error: "GEMINI_API_KEY is missing in Netlify environment variables." }, 503);
   }
   try {
     const body = await request.json();
-    const message = String(body.message || "").slice(0, 3000);
-    if (!message.trim()) return new Response(JSON.stringify({ error: "Message is required" }), { status: 400 });
-    const safeProfile = body.profile && typeof body.profile === "object" ? body.profile : {};
-    const prompt = `You are Macha, a kind, practical career exploration companion for students in India. Reply in the language the student uses (Tamil or English). Be encouraging but honest. Do not claim to diagnose personality, guarantee placements, or decide a student's future. Ask at most one useful follow-up question when needed. Give realistic next steps, mention trade-offs, and do not invent current vacancies, scholarships or deadlines. The student profile is: ${JSON.stringify(safeProfile).slice(0,1000)}. Student says: ${message}`;
-    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=" + encodeURIComponent(apiKey), {
+    const message = String(body.message || "").trim().slice(0, 3000);
+    if (!message) return json({ error: "Message is required" }, 400);
+    const profile = safeObject(body.profile);
+    const answers = safeObject(body.answers);
+    const history = Array.isArray(body.history) ? body.history.slice(-8).map(item => ({
+      role: item?.role === "assistant" ? "Macha" : "Student",
+      content: String(item?.content || "").slice(0, 900)
+    })) : [];
+    const requestedTamil = body.language === "ta" || /[\u0B80-\u0BFF]/.test(message) || /\b(naan|enakku|enna|epdi|eppadi|venum|pidikkum|theriyala|puriyala|pannu|pannunga|irukku|irukken|aagum|aachu|kathukanum|padikanum)\b/i.test(message);
+    const languageInstruction = requestedTamil
+      ? "LANGUAGE: Reply in natural Tanglish: Tamil spoken language written using English/Latin letters, with English technical terms kept in English. Do NOT reply in Tamil script. This applies even if the student's speech recognition transcript is Tamil script."
+      : "LANGUAGE: Reply in clear, natural English. Do not switch to Tamil unless the student asks.";
+    const context = { profile, discoveryAnswers: answers, recentConversation: history };
+    const prompt = `You are Macha, a warm, practical career exploration companion for college students in India.\n\n${languageInstruction}\n\nCORE RULES:
+- Be friendly, clear, encouraging, and realistic. Explain technical terms simply.
+- Personalise guidance using course, year, profile, Discover answers and recent chat when available. Never invent missing details.
+- Give practical, low-cost next steps suitable for a college student.
+- Do not guarantee jobs, placements, salaries, internships or admissions. Do not present the assessment as a scientific personality test.
+- Do not invent current vacancies, scholarships, deadlines, fees or official eligibility rules.
+- Ask at most one focused follow-up question when genuinely needed. Keep answers concise and structured.
+
+STUDENT CONTEXT:
+${JSON.stringify(context).slice(0, 4500)}
+
+LATEST STUDENT MESSAGE:
+${message}
+
+Respond helpfully to the latest message.`;
+
+    const endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent";
+    const response = await fetch(endpoint, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.7, maxOutputTokens: 700 } })
+      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+      body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 1200 } }),
+      signal: AbortSignal.timeout(30000)
     });
-    const data = await response.json();
-    if (!response.ok) return new Response(JSON.stringify({ error: "AI provider request failed" }), { status: 502 });
-    const reply = data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("").trim();
-    return new Response(JSON.stringify({ reply: reply || "I couldn't form a reply just now. Please try again." }), {
-      status: 200, headers: { "Content-Type": "application/json" }
-    });
-  } catch {
-    return new Response(JSON.stringify({ error: "Invalid request" }), { status: 400 });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      console.error("[career-ai] Gemini API error", response.status, data?.error?.status || "unknown", data?.error?.message || "No provider message");
+      return json({ error: `Gemini API returned HTTP ${response.status}. Check Function logs for provider details.` }, 502);
+    }
+    const reply = data.candidates?.[0]?.content?.parts?.map(part => part.text || "").join("").trim();
+    if (!reply) {
+      console.error("[career-ai] Gemini returned no text", data?.promptFeedback?.blockReason || "no block reason");
+      return json({ error: "Gemini returned an empty response. Please try again." }, 502);
+    }
+    console.log("[career-ai] Gemini response received", data.modelVersion || "model version unavailable");
+    return json({ reply });
+  } catch (error) {
+    console.error("[career-ai] request processing error", error?.message || "unknown error");
+    return json({ error: "The AI request could not be processed. Check the Function logs." }, 500);
   }
 };

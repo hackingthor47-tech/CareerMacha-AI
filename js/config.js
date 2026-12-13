@@ -1,5 +1,6 @@
-// Optional: set AI_ENABLED to true after deploying the Netlify Function and adding GEMINI_API_KEY in Netlify.
+// V2: Gemini requests are sent through the Netlify Function.
+// Add GEMINI_API_KEY in Netlify Environment Variables before enabling public AI use.
 window.CAREERMACHA_CONFIG = {
-  AI_ENABLED: false,
+  AI_ENABLED: true,
   AI_ENDPOINT: "/.netlify/functions/career-ai"
 };

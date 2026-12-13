@@ -35,7 +35,18 @@ const T = {
  ta:{navHome:"முகப்பு",navDiscover:"கண்டறி",navRoadmap:"என் வழித்தடம்",navMacha:"Macha-விடம் கேள்",eyebrow:"குழப்பமில்லாத எதிர்காலம்",heroTitle:'அடுத்து என்ன செய்வது?<br><span>ஒன்றாகக் கண்டுபிடிப்போம்.</span>',heroDescription:"உன்னைப் புரிந்துகொள்ளவும், career வாய்ப்புகளை ஆராயவும், அடுத்த படியை நம்பிக்கையுடன் எடுக்கவும் உதவும் நண்பன்.",startAssessment:"என்னைப் பற்றி அறியலாம்",talkMacha:"Macha-விடம் பேசு",madeFor:"தங்கள் பாதையைத் தேடும் மாணவர்களுக்காக.",chipClarity:"தெளிவு இங்கிருந்து தொடங்கும்",chipPath:"உன் பாதை, உன் வேகம்",mascotSub:"உன் career நண்பன்",howTitle:"குறைந்த அழுத்தம். தெளிவான வழி.",howSub:"சிறிய படிகள் பெரிய தெளிவைத் தரும்.",feature1Title:"உன்னை அறிந்துகொள்",feature1Text:"உனக்கு ஆர்வம் தருவது, உன் சிந்தனை, உன் முன்னுரிமைகளை ஆராய்.",feature2Title:"வாய்ப்புகளை ஆராய்",feature2Text:"உன் ஆர்வம் மற்றும் பலத்துடன் பொருந்தும் career பாதைகளை அறி.",feature3Title:"அடுத்த படியை எடு",feature3Text:"ஒரு career யோசனையை இந்த வாரமே தொடங்கக்கூடிய திட்டமாக மாற்று.",missionTitle:"உனக்காக 5 நிமிடம்.",missionText:"சில கேள்விகளுக்குப் பதில் சொல். சரி தவறு இல்லை — நேர்மையான பதில்கள் மட்டும்.",beginNow:"இப்போதே தொடங்கு →",footerNote:"இது ஒரு வழிகாட்டி மட்டுமே. உன் எதிர்காலம் உன் கையில்.",discoverTitle:"உன்னைப் பற்றி அறிந்துகொள்வோம்.",discoverSub:"உனக்குப் பொருத்தமாகத் தோன்றுவதைத் தேர்வு செய்.",yourProgress:"உன் முன்னேற்றம்",progressHint:"அவசரம் வேண்டாம். சமர்ப்பிக்கும் முன் பதில்களை மாற்றலாம்.",honestTip:"சிறிய குறிப்பு",honestTipText:"இப்போது நீ யாராக இருக்கிறாயோ அதற்குப் பதில் சொல்.",back:"பின்",next:"அடுத்து",resultsTitle:"ஒரு career திசை உருவாகிறது.",resultsSub:"இதை ஆராய்ச்சியின் தொடக்கமாகப் பயன்படுத்து; இறுதி முடிவாக அல்ல.",roadmapTitle:"ஒவ்வொரு படியாக முன்னேறலாம்.",roadmapSub:"உன் நேரம் மற்றும் இலக்குகளுக்கு ஏற்ப மாற்றிக்கொள்ளக்கூடிய திட்டம்.",roadmapEmpty:"உன் roadmap காத்திருக்கிறது.",roadmapEmptyText:"பரிந்துரைக்கப்பட்ட learning path பெற assessment-ஐ முடி.",startNow:"தொடங்கு →",machaTitle:"Macha-விடம் பேசலாம்.",machaSub:"கேள்விகள் கேள், குழப்பத்தைப் பகிர், அடுத்த படியைப் பேசலாம்.",hereToHelp:"உனக்கு உதவ இங்கே இருக்கிறேன்",welcomeMacha:"வணக்கம் மச்சா! 👋 என்ன யோசனை? Career, skills, college projects, internships பற்றி கேட்கலாம்.",chatDisclaimer:"Macha பொதுவான வழிகாட்டுதலை வழங்கும்; உறுதியான வேலை வாய்ப்பு அல்லது தொழில்முறை ஆலோசனை அல்ல.",noJudgement:"தயக்கமில்லாமல் பேசலாம்",noJudgementText:"எல்லாவற்றையும் தெரிந்திருக்க வேண்டிய அவசியமில்லை. ஒரு கேள்வியுடன் தொடங்கு.",tryAsking:"இப்படிக் கேட்கலாம்",profileTitle:"உன்னைப் பற்றி கொஞ்சம்.",profileSub:"உனக்குப் பொருத்தமான வழிகாட்டுதலை வழங்க இது உதவும்.",yourName:"உன் பெயர்",education:"கல்வி நிலை",studyArea:"படிப்பு / பிரிவு",studyYear:"தற்போதைய ஆண்டு",saveProfile:"சேமி",profileSaved:"இந்த device-ல் profile சேமிக்கப்பட்டது.",finish:"என் career பாதைகளைப் பார்",complete:"முடிந்தது",restart:"மீண்டும் assessment செய்",whyFit:"ஏன் பொருந்தலாம்",roles:"ஆராய வேண்டிய வேலைகள்",skills:"வளர்க்க வேண்டிய திறன்கள்",projects:"Project யோசனைகள்",roadmapStart:"உன் 30 நாள் தொடக்க roadmap",done:"முடிந்தது",markDone:"முடித்துவிட்டேன்",noAI:"இப்போது built-in career guide பயன்படுத்தப்படுகிறது. AI பதில்களுக்கு Netlify-ல் Gemini API key சேர்க்க வேண்டும்.",thinking:"Macha யோசிக்கிறது…"}
 };
 function tr(key){return (T[lang]&&T[lang][key])||T.en[key]||key}
-function applyLanguage(){document.documentElement.lang=lang==="ta"?"ta":"en";$$("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(T[lang][key])el.innerHTML=T[lang][key]});$("#languageToggle").textContent=lang==="en"?"தமிழ்":"English";renderQuestion()}
+function applyLanguage(){
+ document.documentElement.lang=lang==="ta"?"ta":"en";
+ $$('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(T[lang][key])el.innerHTML=T[lang][key]});
+ $("#languageToggle").textContent=lang==="en"?"தமிழ்":"English";
+ const chatInput=$("#chatInput");
+ if(chatInput){chatInput.placeholder=lang==="ta"?"Un manasula irukkuradha type pannu...":"Type what’s on your mind...";chatInput.setAttribute("aria-label",lang==="ta"?"Macha-kku message anuppu":"Message Macha");}
+ const promptLabels=lang==="ta"?["Career confusion","Skills kathukanum","Placement-ku prepare aaganum"]:["Career confusion","Skills to learn","Placement prep"];
+ const promptNodes=$$(".suggestion-row [data-prompt]");promptNodes.forEach((el,i)=>{if(promptLabels[i])el.textContent=promptLabels[i];el.dataset.prompt=lang==="ta"?el.dataset.promptTa:el.dataset.promptEn;});
+ const sidePrompts=$$(".prompt-card [data-prompt]");const sideLabels=lang==="ta"?["Practical problems solve panna pidikkum. Enna career explore pannalaam?","Enakku enna skill irukku-nu theriyala. Explore panna help pannu.","30-day learning plan create panna help pannuvaaya?"]:["I like solving practical problems. What careers could I explore?","I don't know what I am good at. Help me explore.","Can you help me make a 30-day learning plan?"];
+ sidePrompts.forEach((el,i)=>{if(sideLabels[i])el.textContent=lang==="ta"?sideLabels[i]:["“I like solving practical problems…”","“I don't know what I'm good at…”","“Help me plan my next 30 days…”"][i];el.dataset.prompt=lang==="ta"?el.dataset.promptTa:el.dataset.promptEn;});
+ renderQuestion();
+}
 function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2400)}
 function showView(name){$$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));$$(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$(".desktop-nav").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"});if(name==="roadmap")renderRoadmap();if(name==="profile")loadProfile()}
 function start(){currentQuestion=0;showView("discover");renderQuestion()}
@@ -87,28 +98,87 @@ function renderRoadmap(){
 }
 function loadProfile(){ $("#studentName").value=profile.name||"";$("#studentEducation").value=profile.education||"";$("#studentCourse").value=profile.course||"";$("#studentYear").value=profile.year||""}
 function saveProfile(){profile={name:$("#studentName").value.trim(),education:$("#studentEducation").value,course:$("#studentCourse").value.trim(),year:$("#studentYear").value};store.set("profile",profile);$("#profileSaved").textContent=tr("profileSaved");toast("Profile saved")}
-function addMessage(text,isUser){const wrap=document.createElement("div");wrap.className="message "+(isUser?"user":"bot");const av=document.createElement("div");av.className="message-avatar";av.textContent=isUser?"🙂":"✳";const bubble=document.createElement("div");bubble.className="message-bubble";bubble.textContent=text;wrap.append(av,bubble);$("#chatMessages").append(wrap);$("#chatMessages").scrollTop=$("#chatMessages").scrollHeight}
+function speakMessage(text,button){
+ if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){toast(lang==="ta"?"Indha browser-la voice playback support illa.":"Text-to-speech is not supported in this browser.");return}
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ // Tanglish is Latin-script Tamil, so use an Indian English voice as the practical browser fallback.
+ utterance.lang=/[\u0B80-\u0BFF]/.test(text)?"ta-IN":"en-IN";
+ utterance.rate=0.9;
+ const voices=window.speechSynthesis.getVoices();
+ const preferred=voices.find(v=>v.lang===(utterance.lang==="ta-IN"?"ta-IN":"en-IN"))||voices.find(v=>v.lang?.toLowerCase().startsWith("en-in"));
+ if(preferred)utterance.voice=preferred;
+ if(button){button.textContent="⏹️";button.setAttribute("aria-label",lang==="ta"?"Kuralai niruthu":"Stop speaking");}
+ utterance.onend=utterance.onerror=()=>{if(button){button.textContent="🔊";button.setAttribute("aria-label",lang==="ta"?"Badilai kelu":"Listen to Macha's reply");}};
+ window.speechSynthesis.speak(utterance);
+}
+function addMessage(text,isUser){
+ const wrap=document.createElement("div");wrap.className="message "+(isUser?"user":"bot");
+ const av=document.createElement("div");av.className="message-avatar";av.textContent=isUser?"🙂":"✳";
+ const content=document.createElement("div");content.className="message-content";
+ const bubble=document.createElement("div");bubble.className="message-bubble";bubble.textContent=text;content.append(bubble);
+ if(!isUser){const listen=document.createElement("button");listen.type="button";listen.className="speak-btn";listen.textContent="🔊";listen.setAttribute("aria-label","Listen to Macha's reply");listen.title="Listen to this reply";listen.addEventListener("click",()=>{if(window.speechSynthesis?.speaking){window.speechSynthesis.cancel();listen.textContent="🔊";listen.setAttribute("aria-label","Listen to Macha's reply");}else speakMessage(text,listen)});content.append(listen)}
+ wrap.append(av,content);$("#chatMessages").append(wrap);$("#chatMessages").scrollTop=$("#chatMessages").scrollHeight;
+}
 function localReply(message){
  const m=message.toLowerCase(),ranked=store.get("ranked",[]);
- if(/confus|don't know|dont know|என்ன|குழப்ப|தெரியல/.test(m))return "First, take a breath. You do not need to decide your whole future today. Let's make it smaller: what kind of task do you enjoy — building things, solving logic problems, creating, helping people, or organising? Pick one and we can explore it together.";
- if(/placement|interview|job/.test(m))return "A practical placement plan has four parts: (1) choose 1–2 role families, (2) build the fundamentals those roles ask for, (3) create and explain 2 solid projects, and (4) practise aptitude, communication and role-specific interviews. Start by reading 5 genuine job descriptions for the role you want. Your course alone does not decide your eligibility.";
- if(/skill|learn|roadmap/.test(m))return ranked.length?`For your current suggested direction, start with: ${ranked[0].skills.join(", ")}. Choose one skill for this week, study in short sessions and build a tiny proof-of-work project. Open My roadmap for a starter plan.`:"Start with transferable basics: communication, problem-solving, digital literacy and one skill connected to a career you want to test. Complete the discovery first and I can make the suggestions more relevant.";
- if(/ece|electronics|embedded|iot/.test(m))return "If electronics interests you, explore embedded systems, IoT, electronics testing and firmware. Try a small microcontroller project, learn C basics and understand digital interfaces. Also compare actual job descriptions before choosing.";
- if(/resume|project|portfolio/.test(m))return "A strong student portfolio explains the problem, your contribution, the tools, what worked, what failed and what you learned. Two well-documented projects are often more useful than a long list of unfinished tutorials.";
- if(ranked.length)return `Based on your discovery, ${ranked[0].name} is one direction worth testing. You could explore roles like ${ranked[0].roles.slice(0,2).join(" or ")}. Want to tell me what attracts you to that field, or what worries you about it?`;
- return "Tell me a little more so I can help: what are you studying, what activities do you enjoy, and what feels confusing right now? We can explore options one step at a time.";
+ if(lang==="ta"){
+  if(/confus|don't know|dont know|என்ன|குழப்ப|தெரியல|puriyala/.test(m))return "Macha, first relax pannunga. Ippo full future-a decide panna thevai illa. Unakku endha type work pidikkum-nu sollu: building things, logic problems solve pannradhu, design, people-ku help pannradhu, illa planning? Adhula irundhu namma career options explore pannalaam.";
+  if(/placement|interview|job/.test(m))return "Placement-ku simple-a 4 steps follow pannalaam: (1) 1–2 job roles choose pannu, (2) andha role-ku thevaiyana fundamentals learn pannu, (3) 2 solid projects build panni explain panna practice pannu, (4) aptitude, communication, technical interview practice pannu. First 5 real job descriptions check pannu.";
+  if(/skill|learn|roadmap|கற்க|படி/.test(m))return ranked.length?`Un current career direction-ku useful skills: ${ranked[0].skills.join(", ")}. Indha week oru skill mattum choose panni small project build pannu. My roadmap section-la starter plan irukku.`:"First communication, problem-solving, digital basics madhiri transferable skills start pannalaam. Adhoda unakku interest irukkura field-la oru beginner skill choose pannu.";
+  if(/ece|electronics|embedded|iot|ஐஓடி/.test(m))return "ECE background irundha Embedded Systems, IoT, Firmware, Electronics Testing madhiri paths explore pannalaam. C basics, microcontrollers, sensors, UART/SPI/I2C learn pannu. ESP32-la oru small project build panni document pannu.";
+  if(/resume|project|portfolio/.test(m))return "Nalla student portfolio-la project problem enna, nee enna contribution pannina, endha tools use pannina, enna work aachu, enna learn pannina-nu clear-a explain pannanum. 2 well-documented projects podhum start panna.";
+  if(ranked.length)return `Un discovery answers base panni ${ranked[0].name} oru direction-a explore pannalaam. ${ranked[0].roles.slice(0,2).join(" / ")} roles pathi paarkalaam. Indha field-la unakku enna interest?`;
+  return "Un course, current year, unakku pidikkura activities pathi konjam sollu. Namma one step at a time career options explore pannalaam.";
+ }
+ if(/confus|don't know|dont know/.test(m))return "First, take a breath. You do not need to decide your whole future today. What kind of task do you enjoy — building things, solving logic problems, creating, helping people, or organising?";
+ if(/placement|interview|job/.test(m))return "A practical placement plan has four parts: choose 1–2 role families, build the fundamentals, create and explain 2 solid projects, and practise aptitude, communication and interviews. Start by reading 5 genuine job descriptions.";
+ if(/skill|learn|roadmap/.test(m))return ranked.length?`For your suggested direction, start with: ${ranked[0].skills.join(", ")}. Choose one skill for this week and build a small proof-of-work project.`:"Start with transferable basics: communication, problem-solving, digital literacy and one skill connected to a career you want to test.";
+ if(/ece|electronics|embedded|iot/.test(m))return "If electronics interests you, explore embedded systems, IoT, electronics testing and firmware. Try a microcontroller project, learn C basics and understand digital interfaces.";
+ if(/resume|project|portfolio/.test(m))return "A strong student portfolio explains the problem, your contribution, tools used, what worked and what you learned. Two well-documented projects are a useful start.";
+ if(ranked.length)return `Based on your discovery, ${ranked[0].name} is one direction worth testing. You could explore ${ranked[0].roles.slice(0,2).join(" or ")}.`;
+ return "Tell me what you are studying, what activities you enjoy, and what feels confusing. We can explore options one step at a time.";
 }
 async function sendChat(message){
- if(!message.trim())return;addMessage(message,true);chatHistory.push({role:"user",content:message});$("#chatInput").value="";
- const thinking=document.createElement("div");thinking.className="message bot";thinking.innerHTML='<div class="message-avatar">✳</div><div class="message-bubble">Macha is thinking…</div>';$("#chatMessages").append(thinking);$("#chatMessages").scrollTop=$("#chatMessages").scrollHeight;
+ if(!message.trim())return;
+ addMessage(message,true);chatHistory.push({role:"user",content:message});$("#chatInput").value="";
+ const thinking=document.createElement("div");thinking.className="message bot";
+ const av=document.createElement("div");av.className="message-avatar";av.textContent="✳";
+ const bubble=document.createElement("div");bubble.className="message-bubble";bubble.textContent=lang==="ta"?"Macha yosichittu irukkaan…":"Macha is thinking…";
+ thinking.append(av,bubble);$("#chatMessages").append(thinking);$("#chatMessages").scrollTop=$("#chatMessages").scrollHeight;
  let reply="";
  try{
-  if(window.CAREERMACHA_CONFIG?.AI_ENABLED){const res=await fetch(window.CAREERMACHA_CONFIG.AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,profile,answers,history:chatHistory.slice(-8)})});if(!res.ok)throw new Error("AI request failed");const data=await res.json();reply=data.reply||localReply(message)}
-  else reply=localReply(message);
- }catch(e){reply=localReply(message)+"\n\n(Online AI is unavailable right now, so this is the built-in guide.)"}
+  if(!window.CAREERMACHA_CONFIG?.AI_ENABLED)throw new Error("AI is disabled");
+  const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),35000);
+  let res;
+  try{res=await fetch(window.CAREERMACHA_CONFIG.AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,language:lang,profile,answers,history:chatHistory.slice(-8)}),signal:controller.signal})}finally{clearTimeout(timeout)}
+  const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||`Request failed (${res.status})`);
+  reply=data.reply||localReply(message);
+ }catch(e){
+  console.error("CareerMacha chat error:",e);
+  reply=localReply(message)+(lang==="ta"?"\n\n(Online AI ippo connect aagala. Idhu built-in guide response.)":"\n\n(Online AI is unavailable right now, so this is the built-in guide.)");
+ }
  thinking.remove();addMessage(reply,false);chatHistory.push({role:"assistant",content:reply});store.set("chatHistory",chatHistory.slice(-20));
 }
-function voiceInput(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast("Voice input is not supported in this browser. Try Chrome.");return}const rec=new SR();rec.lang=lang==="ta"?"ta-IN":"en-IN";rec.interimResults=false;rec.onresult=e=>{$("#chatInput").value=e.results[0][0].transcript};rec.onerror=()=>toast("Could not hear clearly. Please try again.");rec.start();toast("Listening… speak now")}
+let activeRecognition=null,voiceSessionActive=false,voiceFinalTranscript="",voiceInterimTranscript="",voiceRestartTimer=null;
+function resetVoiceButton(){const b=$("#voiceButton");if(b){b.textContent="🎙️";b.classList.remove("listening");b.title=lang==="ta"?"Tamil-la pesu":"Speak";b.setAttribute("aria-label",lang==="ta"?"Kural input start pannu":"Start voice input");}}
+function stopVoiceInput(showToast=true){voiceSessionActive=false;if(voiceRestartTimer)clearTimeout(voiceRestartTimer);try{activeRecognition?.stop()}catch(e){}activeRecognition=null;const text=[voiceFinalTranscript,voiceInterimTranscript].filter(Boolean).join(" ").trim();if(text)$("#chatInput").value=text;resetVoiceButton();if(showToast)toast(text?(lang==="ta"?"Voice capture aachu. Text check panni Send press pannu.":"Voice captured. Check the text and press Send."):(lang==="ta"?"Voice capture aagala. Marubadi try pannu.":"No speech captured. Please try again."));}
+function voiceInput(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){toast(lang==="ta"?"Voice input-ku Chrome browser use pannu; microphone permission allow pannu.":"Voice input is not supported here. Try Chrome and allow microphone access.");return}
+ if(voiceSessionActive){stopVoiceInput();return}
+ voiceFinalTranscript="";voiceInterimTranscript="";voiceSessionActive=true;
+ const button=$("#voiceButton");if(button){button.textContent="⏹️";button.classList.add("listening");button.title=lang==="ta"?"Nirutha tap pannu":"Stop listening";}
+ const startRecognition=()=>{
+  if(!voiceSessionActive)return;
+  const rec=new SR();activeRecognition=rec;rec.lang=lang==="ta"?"ta-IN":"en-IN";rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;
+  rec.onresult=e=>{let interim="";for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0]?.transcript||"";if(e.results[i].isFinal)voiceFinalTranscript+=(voiceFinalTranscript?" ":"")+t.trim();else interim+=t;}voiceInterimTranscript=interim.trim();$("#chatInput").value=[voiceFinalTranscript,voiceInterimTranscript].filter(Boolean).join(" ").trim();};
+  rec.onerror=e=>{if(["not-allowed","service-not-allowed","audio-capture"].includes(e.error)){voiceSessionActive=false;resetVoiceButton();toast(lang==="ta"?"Microphone permission allow pannunga; laptop mic correct-a select aagirukka check pannu.":"Allow microphone access and check your input device.");}};
+  rec.onend=()=>{if(voiceSessionActive){voiceRestartTimer=setTimeout(()=>{if(voiceSessionActive)startRecognition()},300)}else activeRecognition=null;};
+  try{rec.start()}catch(e){voiceRestartTimer=setTimeout(()=>{if(voiceSessionActive)startRecognition()},500)}
+ };
+ startRecognition();toast(lang==="ta"?"Tamil-la pesu. Mudichadhum stop button tap pannu.":"Listening. Speak, then tap stop.");
+}
 document.addEventListener("click",e=>{
  const view=e.target.closest("[data-view]");if(view){showView(view.dataset.view);return}
  const action=e.target.closest("[data-action]");if(action&&action.dataset.action==="start"){start();return}
