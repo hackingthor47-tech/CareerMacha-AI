@@ -8,9 +8,13 @@ A bilingual (English + Tamil) student career exploration website. This branch is
 - Exploratory career direction suggestions and starter 30-day roadmap
 - Macha chat with Gemini-powered replies through a Netlify Function
 - Personalisation using profile details, Discover answers, and recent chat context
-- Browser speech-to-text microphone input (browser/device support required)
-- Text-to-speech speaker button on Macha replies (browser/device support required)
-- Tamil + English interface and replies
+- Tamil and English interface, localized quick prompts and chat input hints
+- Tamil speech recognition (`ta-IN`) in Tamil mode, with continuous capture and a stop control (Chrome/device support required)
+- English speech recognition (`en-IN`) in English mode
+- Gemini replies in English for English messages and Tanglish (Tamil in Latin letters, with English technical terms) for Tamil/Tanglish messages
+- Built-in fallback guidance in Tanglish when Tamil mode is selected
+- Text-to-speech speaker button on Macha replies; Tanglish uses an Indian English browser voice as a practical fallback (pronunciation varies by installed voice)
+- Safe Netlify Function diagnostics for missing keys and Gemini HTTP errors; secrets and student prompts are not written to logs
 
 ## Run locally
 1. Install Node.js LTS from https://nodejs.org/
@@ -18,7 +22,7 @@ A bilingual (English + Tamil) student career exploration website. This branch is
 3. In the project folder run: `npx netlify dev`
 4. Open the local URL shown by Netlify CLI (usually `http://localhost:8888`).
 
-For Gemini replies locally, set `GEMINI_API_KEY` in your local Netlify environment or use a local `.env` file that is **not committed**. The browser-only fallback guidance remains available if the function cannot be reached.
+For Gemini replies locally, set `GEMINI_API_KEY` in your local Netlify environment or use a local `.env` file that is **not committed**. The browser-only fallback guidance remains available if the function cannot be reached. Tamil mode uses Tanglish fallback replies.
 
 ## Deploy V2 with GitHub + Netlify
 1. Upload/commit the contents of this project into the GitHub branch `v2-development` (not `main`).
@@ -38,7 +42,7 @@ The project config enables the Gemini endpoint for V2. If the key is missing or 
 ## Important limitations
 - Profile, assessment answers and progress are stored in the current browser using `localStorage`; V2 does not yet have student accounts or cross-device sync.
 - Career suggestions are exploratory guidance, not a validated psychometric test or a guarantee of employment.
-- Browser speech recognition and speech synthesis support varies by browser, operating system and installed voices. Chrome on desktop is a good first test; microphone permission is required for speech input.
+- Browser speech recognition and speech synthesis support varies by browser, operating system and installed voices. Chrome on desktop is a good first test; microphone permission is required for speech input. Tamil speech recognition uses the browser's `ta-IN` language pack where available. Tanglish TTS is read with an Indian English voice and may not sound like a native Tamil speaker.
 - Before sharing with a large group, add appropriate abuse protection/rate limits and review privacy practices. Do not ask students to enter sensitive personal information.
 
 ## Project structure
